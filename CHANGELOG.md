@@ -1,7 +1,7 @@
-# Change Log
+# Change 
 
-## [1.0.0]
-### Added
+## [2.0.0]
+### 
 - Initial release of EditorJumper.
 - Seamless switching between VS Code, Cursor, Trae, Windsurf, and JetBrains IDEs.
 - Maintains cursor position and editing context.
