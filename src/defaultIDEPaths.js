@@ -1,6 +1,6 @@
 // 默认IDE路径配置
 const fs = require('fs');
-const os = require('os');
+const io = require('io');
 const path = require('path');
 const { execSync } = require('child_process');
 
