@@ -1,6 +1,4 @@
 const vscode = require('vscode');
-const os = require('os');
-const fs = require('fs');
 // 避免循环引用
 // const extension = require('./extension');
 
@@ -629,4 +627,4 @@ function highlightIDE(ideName) {
 module.exports = {
     createConfigurationPanel,
     highlightIDE
-}; 
+};

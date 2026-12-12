@@ -12,7 +12,27 @@
 
 ## 🔍 简介
 
-EditorJumper-V 是一个 VS Code 类编辑器扩展，允许您在现代代码编辑器（VS Code、Cursor、Windsurf、Void、Kiro、Qoder 等）和 JetBrains IDE（如 IntelliJ IDEA、WebStorm、PyCharm 等）之间无缝跳转。它能够保持光标位置和编辑上下文，大大提高多编辑器环境中的开发效率。
+EditorJumper-V 可从 Zhanlu、VS Code、Antigravity IDE、Cursor、Trae 等编辑器直接跳到 IDEA 或另一款编辑器。每个目标有独立命令，不会修改状态栏选择或项目设置。
+
+## 直接跳转
+
+| 快捷键 | 打开目标 |
+| --- | --- |
+| Alt+Shift+1 | IntelliJ IDEA |
+| Alt+Shift+2 | Zhanlu 编辑器窗口 |
+| Alt+Shift+3 | VS Code |
+| Alt+Shift+4 | Cursor |
+| Alt+Shift+5 | Trae |
+| Ctrl+Alt+6 | Antigravity IDE |
+| Ctrl+Alt+7 | Antigravity 桌面应用 |
+| Ctrl+Alt+8 | WorkBuddy 国内版 |
+| Ctrl+Alt+9 | WorkBuddy AI 国际版 |
+
+Antigravity IDE 支持文件行列定位和反向跳转。独立的 Antigravity 桌面应用只启动或切到前台。两款 WorkBuddy 可直接打开 Markdown、TXT、PDF、Office 等文档，遇到源码时打开项目目录。这三个桌面应用只作为跳转目标，不安装 VSIX。
+
+例如，在 Zhanlu 按 Alt+Shift+3 切到 VS Code，再按 Alt+Shift+1 回 IDEA。Alt+Shift+O 和 Alt+Shift+P 仍使用状态栏选中的 IDE。macOS 用 Option 代替 Alt。终端获得焦点时，先切回编辑区。
+
+在键盘快捷方式中搜索 EditorJumper，可改键，也可给 Trae CN、Windsurf、WebStorm 等单独绑键。文件按本地磁盘路径打开，未保存的改动不会同步。多根工作区跳到 JetBrains 时会选择当前文件所属的根目录，跳到同类编辑器会优先使用已保存的 .code-workspace 文件。
 
 <div align="center">
   <img src="image/JumpAndBack.gif" alt="跳转演示" width="800"/>
@@ -48,17 +68,36 @@ EditorJumper-V 是一个 VS Code 类编辑器扩展，允许您在现代代码�
 
 ## 💻 系统要求
 
-- VS Code 1.81.0 或更高版本，或其他支持的编辑器（Cursor、Windsurf、Void、Kiro、Qoder）
-- 已安装 JetBrains IDE（IntelliJ IDEA、WebStorm、PyCharm 等）
+- VS Code 1.81.0 或兼容的编辑器，以及需要跳转到的目标应用。
 
 ## 📥 安装
 
-1. 打开 VS Code（或其他支持的编辑器）
-2. 转到扩展视图（Ctrl+Shift+X 或 Cmd+Shift+X）
-3. 搜索 "EditorJumper"
-4. 点击安装按钮
+1. 在每个需要发起跳转的 VS Code 系编辑器中打开扩展视图，选择“…” → “从 VSIX 安装”，使用同一个 editorjumper-1.4.0.vsix。
+2. 在 IDEA 的“设置 → 插件 → 齿轮 → 从磁盘安装插件”中选择配套的 EditorJumper-2.3.0.zip，按提示重启。
+3. 从编辑区按上表快捷键即可。Windows 会查找常用安装目录和 PATH，包括 C:\Program Files\Zhanlu\Zhanlu.exe。
 
 ## ⚙️ 配置
+
+安装在其他位置时，可在用户设置中为 editorjumper.editorPaths 指定路径。例如：
+
+~~~json
+{
+  "editorjumper.editorPaths": {
+    "AntigravityIDE": "D:\\Apps\\Antigravity IDE\\Antigravity IDE.exe",
+    "Antigravity": "D:\\Apps\\antigravity\\Antigravity.exe",
+    "WorkBuddyCN": "D:\\Apps\\WorkBuddy\\WorkBuddy.exe",
+    "WorkBuddyAI": "D:\\Apps\\WorkBuddyAI\\WorkBuddyAI.exe",
+    "Zhanlu": "C:\\Program Files\\Zhanlu\\Zhanlu.exe",
+    "VSCode": "D:\\Apps\\Microsoft VS Code\\Code.exe",
+    "Cursor": "D:\\Apps\\Cursor\\Cursor.exe",
+    "Trae": "D:\\Apps\\Trae\\Trae.exe"
+  }
+}
+~~~
+
+只需填写自动检测不到的应用。IDEA 等 JetBrains 产品沿用原配置面板中的路径。
+
+在受限模式中，扩展只使用本机检测到的启动路径或用户级的绝对路径，忽略项目的路径和默认 IDE 设置。点击状态栏选择 IDE 仅跳转一次。
 
 1. 点击状态栏上的 IDE 图标
 2. 选择"$(gear) Configure EditorJumper"打开配置面板
@@ -82,7 +121,7 @@ EditorJumper-V 是一个 VS Code 类编辑器扩展，允许您在现代代码�
 
 > **配置说明：**
 > - macOS：所有 JetBrains IDE 无需额外配置，会自动使用命令行工具
-> - Windows：需要配置 IDE 的命令行工具路径
+> - Windows 会自动查找 IDEA。可手动指定其他安装位置。
 > - Linux：需要配置 IDE 的命令行工具路径
 >
 > **推荐做法：**

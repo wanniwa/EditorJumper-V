@@ -1,8 +1,4 @@
 // 默认IDE路径配置
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const { execSync } = require('child_process');
 
 // IDE统一配置：包含URL Scheme、App Names等信息
 const ideConfigs = {
@@ -119,4 +115,4 @@ const defaultIDEPaths = {
 // 导出统一配置
 module.exports = defaultIDEPaths;
 module.exports.ideConfigs = ideConfigs;
-module.exports.ideAppNames = ideAppNames; 
+module.exports.ideAppNames = ideAppNames;

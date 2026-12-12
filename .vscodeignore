@@ -1,4 +1,7 @@
 .vscode/**
+.idea/**
+.npmrc
+pnpm-lock.yaml
 .vscode-test/**
 test/**
 .gitignore

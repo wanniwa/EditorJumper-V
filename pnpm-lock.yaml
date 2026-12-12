@@ -29,6 +29,9 @@ importers:
       eslint:
         specifier: ^9.22.0
         version: 9.22.0
+      globals:
+        specifier: ^14.0.0
+        version: 14.0.0
 
 packages:
 

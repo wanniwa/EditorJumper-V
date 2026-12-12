@@ -1,8 +1,8 @@
 {
   "name": "editorjumper",
   "displayName": "EditorJumper",
-  "description": "A VS Code extension that allows you to seamlessly jump between JetBrains IDEs and other popular code editors (such as VS Code, Cursor, Trae, and Windsurf). It maintains your cursor position and editing context, greatly improving development efficiency in multi-editor environments.",
-  "version": "1.2.0",
+  "description": "Switch directly between IntelliJ IDEA, Zhanlu, VS Code, Cursor, Trae and Antigravity IDE. Open Antigravity and both WorkBuddy editions from the same extension.",
+  "version": "1.4.0",
   "publisher": "wanniwa",
   "repository": {
     "type": "git",
@@ -26,6 +26,7 @@
     "jump",
     "open",
     "editor",
+    "zhanlu",
     "cursor",
     "trae",
     "windsurf"
@@ -34,6 +35,18 @@
     "onStartupFinished"
   ],
   "main": "./src/extension.js",
+  "extensionKind": ["ui"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Jump commands can use locally resolved launchers. Workspace overrides of editor paths and the selected IDE are ignored.",
+      "restrictedConfigurations": [
+        "editorjumper.ideConfigurations",
+        "editorjumper.editorPaths",
+        "editorjumper.selectedIDE"
+      ]
+    }
+  },
   "contributes": {
     "commands": [
       {
@@ -51,6 +64,136 @@
       {
         "command": "editorjumper.configureIDE",
         "title": "Configure EditorJumper"
+      },
+      {
+        "command": "editorjumper.openInIDEA",
+        "category": "EditorJumper",
+        "title": "Open in IntelliJ IDEA"
+      },
+      {
+        "command": "editorjumper.openInZhanlu",
+        "category": "EditorJumper",
+        "title": "Open in Zhanlu"
+      },
+      {
+        "command": "editorjumper.openInVSCode",
+        "category": "EditorJumper",
+        "title": "Open in Visual Studio Code"
+      },
+      {
+        "command": "editorjumper.openInCursor",
+        "category": "EditorJumper",
+        "title": "Open in Cursor"
+      },
+      {
+        "command": "editorjumper.openInTrae",
+        "category": "EditorJumper",
+        "title": "Open in Trae"
+      },
+      {
+        "command": "editorjumper.openInTraeCN",
+        "category": "EditorJumper",
+        "title": "Open in Trae CN"
+      },
+      {
+        "command": "editorjumper.openInWindsurf",
+        "category": "EditorJumper",
+        "title": "Open in Windsurf"
+      },
+      {
+        "command": "editorjumper.openInVoid",
+        "category": "EditorJumper",
+        "title": "Open in Void"
+      },
+      {
+        "command": "editorjumper.openInKiro",
+        "category": "EditorJumper",
+        "title": "Open in Kiro"
+      },
+      {
+        "command": "editorjumper.openInQoder",
+        "category": "EditorJumper",
+        "title": "Open in Qoder"
+      },
+      {
+        "command": "editorjumper.openInCatPawAI",
+        "category": "EditorJumper",
+        "title": "Open in CatPawAI"
+      },
+      {
+        "command": "editorjumper.openInAntigravityIDE",
+        "category": "EditorJumper",
+        "title": "Open in Antigravity IDE"
+      },
+      {
+        "command": "editorjumper.openInAntigravity",
+        "category": "EditorJumper",
+        "title": "Open Antigravity"
+      },
+      {
+        "command": "editorjumper.openInWorkBuddyCN",
+        "category": "EditorJumper",
+        "title": "Open in WorkBuddy (CN)"
+      },
+      {
+        "command": "editorjumper.openInWorkBuddyAI",
+        "category": "EditorJumper",
+        "title": "Open in WorkBuddy AI (International)"
+      },
+      {
+        "command": "editorjumper.openInCodeBuddy",
+        "category": "EditorJumper",
+        "title": "Open in CodeBuddy"
+      },
+      {
+        "command": "editorjumper.openInCodeBuddyCN",
+        "category": "EditorJumper",
+        "title": "Open in CodeBuddy CN"
+      },
+      {
+        "command": "editorjumper.openInJoyCode",
+        "category": "EditorJumper",
+        "title": "Open in JoyCode"
+      },
+      {
+        "command": "editorjumper.openInWebStorm",
+        "category": "EditorJumper",
+        "title": "Open in WebStorm"
+      },
+      {
+        "command": "editorjumper.openInPyCharm",
+        "category": "EditorJumper",
+        "title": "Open in PyCharm"
+      },
+      {
+        "command": "editorjumper.openInGoLand",
+        "category": "EditorJumper",
+        "title": "Open in GoLand"
+      },
+      {
+        "command": "editorjumper.openInCLion",
+        "category": "EditorJumper",
+        "title": "Open in CLion"
+      },
+      {
+        "command": "editorjumper.openInPhpStorm",
+        "category": "EditorJumper",
+        "title": "Open in PhpStorm"
+      },
+      {
+        "command": "editorjumper.openInRubyMine",
+        "category": "EditorJumper",
+        "title": "Open in RubyMine"
+      },
+      {
+        "command": "editorjumper.openInRider",
+        "category": "EditorJumper",
+        "title": "Open in Rider"
+      },
+      {
+        "command": "editorjumper.openInAndroidStudio",
+        "category": "EditorJumper",
+        "title": "Open in Android Studio"
       }
     ],
     "keybindings": [
@@ -61,6 +204,51 @@
       {
         "command": "editorjumper.openInJetBrainsFast",
         "key": "shift+alt+p"
+      },
+      {
+        "command": "editorjumper.openInIDEA",
+        "key": "shift+alt+1",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "editorjumper.openInZhanlu",
+        "key": "shift+alt+2",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "editorjumper.openInVSCode",
+        "key": "shift+alt+3",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "editorjumper.openInCursor",
+        "key": "shift+alt+4",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "editorjumper.openInTrae",
+        "key": "shift+alt+5",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "editorjumper.openInAntigravityIDE",
+        "key": "ctrl+alt+6",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "editorjumper.openInAntigravity",
+        "key": "ctrl+alt+7",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "editorjumper.openInWorkBuddyCN",
+        "key": "ctrl+alt+8",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "editorjumper.openInWorkBuddyAI",
+        "key": "ctrl+alt+9",
+        "when": "!terminalFocus"
       }
     ],
     "menus": {
@@ -81,6 +269,32 @@
     "configuration": {
       "title": "EditorJumper",
       "properties": {
+        "editorjumper.editorPaths": {
+          "type": "object",
+          "scope": "machine",
+          "default": {},
+          "description": "Optional executable paths for external editors and desktop apps. Leave empty for automatic detection.",
+          "properties": {
+            "Zhanlu": { "type": "string" },
+            "VSCode": { "type": "string" },
+            "Cursor": { "type": "string" },
+            "Trae": { "type": "string" },
+            "TraeCN": { "type": "string" },
+            "Windsurf": { "type": "string" },
+            "Void": { "type": "string" },
+            "Kiro": { "type": "string" },
+            "Qoder": { "type": "string" },
+            "CatPawAI": { "type": "string" },
+              "AntigravityIDE": { "type": "string" },
+            "Antigravity": { "type": "string" },
+              "WorkBuddyCN": { "type": "string" },
+              "WorkBuddyAI": { "type": "string" },
+            "CodeBuddy": { "type": "string" },
+            "CodeBuddyCN": { "type": "string" },
+            "JoyCode": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
         "editorjumper.selectedIDE": {
           "type": "string",
           "default": "IDEA",
@@ -178,6 +392,7 @@
     }
   },
   "scripts": {
+    "test:unit": "node --test test/*.unit.js",
     "lint": "eslint .",
     "pretest": "pnpm run lint",
     "test": "vscode-test",
@@ -190,6 +405,7 @@
     "@vscode/test-cli": "^0.0.10",
     "@vscode/test-electron": "^2.4.1",
     "@vscode/vsce": "^3.3.0",
-    "eslint": "^9.22.0"
+    "eslint": "^9.22.0",
+    "globals": "^14.0.0"
   }
 }
