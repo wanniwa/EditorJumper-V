@@ -1,5 +1,17 @@
 # Change Log
 
+## [1.4.0]
+- Add separate shortcuts for Antigravity IDE, Antigravity, WorkBuddy and WorkBuddy AI.
+- Route supported WorkBuddy documents to the file viewer and source files to their project folder.
+
+## [1.3.1]
+- Support direct jumps in Restricted Mode with locally resolved launchers and no workspace overrides.
+
+## [1.3.0]
+- Added independent shortcuts for IDEA, Zhanlu, VS Code, Cursor and Trae. The status bar selection stays unchanged.
+- Added direct commands for other built-in editors, Windows executable discovery and optional editor path overrides.
+- Added support for standalone files and multi-root workspaces when switching editors.
+
 ## [1.0.0]
 ### Added
 - Initial release of EditorJumper.

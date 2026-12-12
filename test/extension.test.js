@@ -1,15 +1,19 @@
-const assert = require('assert');
-
-// You can import and use all API from the 'vscode' module
-// as well as import your extension to test it
+const assert = require('node:assert/strict');
 const vscode = require('vscode');
-// const myExtension = require('../extension');
 
-suite('Extension Test Suite', () => {
-	vscode.window.showInformationMessage('Start all tests.');
-
-	test('Sample test', () => {
-		assert.strictEqual(-1, [1, 2, 3].indexOf(5));
-		assert.strictEqual(-1, [1, 2, 3].indexOf(0));
+suite('EditorJumper commands', () => {
+	test('all contributed commands activate without changing a valid selection', async () => {
+		const extension = vscode.extensions.getExtension('wanniwa.editorjumper');
+		assert.ok(extension);
+		const config = vscode.workspace.getConfiguration('editorjumper');
+		const before = config.get('selectedIDE');
+		await extension.activate();
+		const commands = new Set(await vscode.commands.getCommands());
+		for (const { command } of extension.packageJSON.contributes.commands) {
+			assert.ok(commands.has(command), command);
+		}
+		if (config.get('ideConfigurations').some(ide => ide.name === before)) {
+			assert.equal(vscode.workspace.getConfiguration('editorjumper').get('selectedIDE'), before);
+		}
 	});
 });

@@ -12,7 +12,27 @@
 
 ## 🔍 Introduction
 
-EditorJumper-V is a VS Code-compatible extension that allows you to seamlessly jump between modern code editors (VS Code, Cursor, Windsurf, Void, Kiro, Qoder, etc.) and JetBrains IDEs (such as IntelliJ IDEA, WebStorm, PyCharm, etc.). It maintains your cursor position and editing context, greatly improving development efficiency in multi-editor environments.
+Open a local project and jump to the same file and caret in another editor. Direct commands leave the selected JetBrains IDE unchanged.
+
+## Direct shortcuts
+
+| Shortcut | Destination |
+| --- | --- |
+| Alt+Shift+1 | IntelliJ IDEA |
+| Alt+Shift+2 | Zhanlu Editor |
+| Alt+Shift+3 | Visual Studio Code |
+| Alt+Shift+4 | Cursor |
+| Alt+Shift+5 | Trae |
+| Ctrl+Alt+6 | Antigravity IDE |
+| Ctrl+Alt+7 | Antigravity desktop app |
+| Ctrl+Alt+8 | WorkBuddy (China) |
+| Ctrl+Alt+9 | WorkBuddy AI (International) |
+
+Antigravity IDE supports file and caret navigation in both directions. The standalone Antigravity app opens or comes to the foreground. Both WorkBuddy editions open supported documents such as Markdown, TXT, PDF and Office files, or the project folder for source code. These three desktop apps are destinations only and do not need the VSIX.
+
+Use Option on macOS. These shortcuts are inactive while the terminal has focus. Alt+Shift+O/P still use the IDE selected in the status bar. Search Keyboard Shortcuts for EditorJumper to change bindings or bind Trae CN, Windsurf, WebStorm and other destinations.
+
+Save edits before jumping if you want to see them in the other application. When a saved .code-workspace file is open, compatible editors reuse it. JetBrains opens the folder that owns the active file.
 
 <div align="center">
   <img src="image/JumpAndBack.gif" alt="Jump and Back Demo" width="800"/>
@@ -49,16 +69,31 @@ EditorJumper-V is a VS Code-compatible extension that allows you to seamlessly j
 ## 💻 System Requirements
 
 - VS Code 1.81.0 or higher, or other supported editors (Cursor, Windsurf, Void, Kiro, Qoder)
-- Installed JetBrains IDE (IntelliJ IDEA, WebStorm, PyCharm, etc.)
+- The applications you plan to open
 
 ## 📥 Installation
 
-1. Open VS Code (or other supported editor)
-2. Go to Extensions view (Ctrl+Shift+X or Cmd+Shift+X)
-3. Search for "EditorJumper"
-4. Click the Install button
+1. Use Extensions → … → Install from VSIX to install editorjumper-1.4.0.vsix in each VS Code-compatible editor you want to jump from.
+2. In IDEA, use Settings → Plugins → Gear → Install Plugin from Disk to install EditorJumper-2.3.0.zip and restart.
 
 ## ⚙️ Configuration
+
+Restricted Mode uses locally detected launchers or absolute paths from user settings. It ignores workspace overrides of executable paths and the selected IDE. Selecting an IDE in the status bar makes a one-time jump in this mode.
+
+Windows checks standard install locations and PATH, including C:\Program Files\Zhanlu\Zhanlu.exe. For a custom installation, set the relevant key in your user settings. Use the existing configuration panel for JetBrains paths.
+
+~~~json
+{
+  "editorjumper.editorPaths": {
+    "AntigravityIDE": "D:\\Apps\\Antigravity IDE\\Antigravity IDE.exe",
+    "Antigravity": "D:\\Apps\\antigravity\\Antigravity.exe",
+    "WorkBuddyCN": "D:\\Apps\\WorkBuddy\\WorkBuddy.exe",
+    "WorkBuddyAI": "D:\\Apps\\WorkBuddyAI\\WorkBuddyAI.exe",
+    "Zhanlu": "C:\\Program Files\\Zhanlu\\Zhanlu.exe",
+    "VSCode": "D:\\Apps\\Microsoft VS Code\\Code.exe"
+  }
+}
+~~~
 
 1. Click the IDE icon in the status bar
 2. Select "$(gear) Configure EditorJumper" to open configuration panel
@@ -82,7 +117,7 @@ For each IDE, you can configure:
 
 > **Configuration Notes:**
 > - macOS: All JetBrains IDEs work without additional configuration, using command-line tools automatically
-> - Windows: Need to configure IDE command-line tool paths
+> - On Windows, IDEA is detected automatically. A configured path takes priority.
 > - Linux: Need to configure IDE command-line tool paths
 >
 > **Best Practices:**
